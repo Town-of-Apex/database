@@ -1,0 +1,31 @@
+services:
+# Postgres database
+  db: 
+    image: postgres
+    networks:
+      - apex-internal
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: password
+      POSTGRES_USER: admin
+      POSTGRES_DB: apex
+    ports:
+      - "5432:5432"
+# pgAdmin 
+  pgadmin:
+    image: dpage/pgadmin4
+    networks:
+      - apex-internal
+    container_name: pgadmin_panel
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: connor.mckinnis@apexnc.org
+      PGADMIN_DEFAULT_PASSWORD: password
+    ports:
+      - "5050:80"
+
+
+networks:
+  apex-internal:
+    external: true
